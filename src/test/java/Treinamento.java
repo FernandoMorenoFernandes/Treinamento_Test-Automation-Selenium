@@ -45,13 +45,17 @@ public class Treinamento {
         WebDriver driver = new ChromeDriver();
         driver.get("file:///" + System.getProperty("user.dir") + "/src/test/resources/componentes.html");
         driver.findElement(By.id("elementosForm:comidaFavorita:0")).click();
-        Assertions.assertEquals("carne", driver.findElement(By.id("elementosForm:comidaFavorita:0")).getAttribute("value"));
+        Assertions.assertEquals("carne",
+                driver.findElement(By.id("elementosForm:comidaFavorita:0")).getAttribute("value"));
         driver.findElement(By.id("elementosForm:comidaFavorita:1")).click();
-        Assertions.assertEquals("frango", driver.findElement(By.id("elementosForm:comidaFavorita:1")).getAttribute("value"));
+        Assertions.assertEquals("frango",
+                driver.findElement(By.id("elementosForm:comidaFavorita:1")).getAttribute("value"));
         driver.findElement(By.id("elementosForm:comidaFavorita:2")).click();
-        Assertions.assertEquals("pizza", driver.findElement(By.id("elementosForm:comidaFavorita:2")).getAttribute("value"));
+        Assertions.assertEquals("pizza",
+                driver.findElement(By.id("elementosForm:comidaFavorita:2")).getAttribute("value"));
         driver.findElement(By.id("elementosForm:comidaFavorita:3")).click();
-        Assertions.assertEquals("vegetariano", driver.findElement(By.id("elementosForm:comidaFavorita:3")).getAttribute("value"));
+        Assertions.assertEquals("vegetariano",
+                driver.findElement(By.id("elementosForm:comidaFavorita:3")).getAttribute("value"));
         driver.quit();
     }
 
@@ -86,6 +90,33 @@ public class Treinamento {
         driver.quit();
     }
 
+    @Test
+    public void verificarSugestoes() {
+        WebDriver driver = new ChromeDriver();
+        driver.get("file:///" + System.getProperty("user.dir") + "/src/test/resources/componentes.html");
+        driver.findElement(By.id("elementosForm:sugestoes")).sendKeys("Isso é um teste");
+        Assertions.assertEquals("Isso é um teste",
+                driver.findElement(By.id("elementosForm:sugestoes")).getAttribute("value"));
+        driver.quit();
+    }
 
+    @Test
+    public void verificarBotao() {
+        WebDriver driver = new ChromeDriver();
+        driver.get("file:///" + System.getProperty("user.dir") + "/src/test/resources/componentes.html");
+        WebElement botao = driver.findElement(By.id("buttonSimple"));
+        botao.click();
+        Assertions.assertEquals("Obrigado!", botao.getAttribute("value"));
+        driver.quit();
+    }
+
+    @Test
+    public void verificarLink() {
+        WebDriver driver = new ChromeDriver();
+        driver.get("file:///" + System.getProperty("user.dir") + "/src/test/resources/componentes.html");
+        driver.findElement(By.linkText("Voltar")).click();
+        Assertions.assertEquals("Voltou!", driver.findElement(By.id("resultado")).getText());
+        driver.quit();
+    }
 
 }
